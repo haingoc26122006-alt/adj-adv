@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar Test: Adjectives, Adverbs &amp; Comparisons (30Q) - Ms Ngoc Hai FTU</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        :root {
+            --correct-color: #00D26A;
+            --correct-shadow: #00A352;
+            --wrong-color: #FF4757;
+            --wrong-shadow: #D63031;
+            --selected-color: #6C5CE7;
+            --selected-shadow: #4834D4;
+            --card-bg: rgba(255, 255, 255, 0.96);
+            --text-color: #2D3436;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Nunito', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #8854C0, #FDCB6E, #00C9A7, #FF7675, #6C5CE7);
+            background-size: 400% 400%;
+            animation: gradientBG 14s ease infinite;
+            position: relative;
+            padding: 18px 10px;
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120"><text x="15" y="35" font-size="22" opacity="0.32">⭐</text><text x="75" y="25" font-size="24" opacity="0.32">🌸</text><text x="95" y="85" font-size="20" opacity="0.32">🍓</text><text x="25" y="95" font-size="24" opacity="0.32">🐱</text><text x="60" y="60" font-size="22" opacity="0.32">☁️</text></svg>');
+            background-repeat: repeat;
+            mix-blend-mode: overlay;
+            pointer-events: none;
+            z-index: 2;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 880px;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 10px 18px;
+            border-radius: 18px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+            border: 3px solid #FFF;
+        }
+
+        h1 {
+            font-size: 0.98rem;
+            font-weight: 900;
+            color: #6C5CE7;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .teacher-tag {
+            font-size: 0.74rem;
+            font-weight: 800;
+            color: #D63031;
+            background: #FFEAA7;
+            display: inline-block;
+            padding: 2px 12px;
+            border-radius: 10px;
+            border: 2px solid #FDCB6E;
+            margin-top: 4px;
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #FFF;
+            padding: 11px 18px;
+            border-radius: 18px;
+            box-shadow: 0 5px 0px #DFE6E9;
+            font-weight: 800;
+            font-size: 0.92rem;
+            position: sticky;
+            top: 10px;
+            z-index: 50;
+        }
+
+        .progress-container {
+            flex-grow: 1;
+            margin: 0 14px;
+            background: #DFE6E9;
+            height: 14px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #00C9A7, #00D26A);
+            border-radius: 10px;
+            transition: width 0.3s ease;
+        }
+
+        .filter-bar {
+            display: none;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar.active { display: flex; }
+
+        .filter-btn {
+            background: #FFF;
+            border: 3px solid #CBD5E1;
+            border-bottom: 5px solid #94A3B8;
+            border-radius: 14px;
+            padding: 8px 16px;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #475569;
+            cursor: pointer;
+        }
+
+        .filter-btn.active {
+            background: #6C5CE7;
+            border-color: #6C5CE7;
+            border-bottom-color: #4834D4;
+            color: #FFF;
+        }
+
+        .question-card {
+            background: var(--card-bg);
+            border-radius: 22px;
+            padding: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 4px solid #FFF;
+            transition: transform 0.2s, opacity 0.3s;
+        }
+
+        .question-card.hidden { display: none; }
+
+        .card-header-badge {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .badge-group { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+
+        .question-number {
+            font-size: 0.84rem;
+            font-weight: 800;
+            color: #0984E3;
+            background: #E1F5FE;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .type-tag {
+            font-size: 0.78rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 8px;
+            background: #EDE9FE;
+            color: #5B21B6;
+        }
+
+        .level-tag {
+            font-size: 0.76rem;
+            font-weight: 800;
+            padding: 3px 9px;
+            border-radius: 8px;
+            background: #FEF3C7;
+            color: #92400E;
+        }
+
+        .status-badge {
+            display: none;
+            font-size: 0.82rem;
+            font-weight: 900;
+            padding: 3px 10px;
+            border-radius: 10px;
+        }
+
+        .status-badge.correct { display: inline-block; background: #D1FAE5; color: #059669; }
+        .status-badge.wrong { display: inline-block; background: #FEE2E2; color: #DC2626; }
+
+        .question-text {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: #2D3436;
+            line-height: 1.65;
+            margin-bottom: 14px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: #FFFFFF;
+            border: 3px solid #E2E8F0;
+            border-bottom: 6px solid #CBD5E1;
+            border-radius: 16px;
+            padding: 12px 14px;
+            font-size: 0.96rem;
+            font-weight: 800;
+            color: #475569;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            display: flex;
+            align-items: center;
+            outline: none;
+            line-height: 1.4;
+        }
+
+        .option-btn:hover:not(.locked) {
+            transform: scale(1.015) translateY(-2px);
+            border-color: #C7D2FE;
+            background: #F5F3FF;
+        }
+
+        .option-prefix {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: #F1F5F9;
+            color: #64748B;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            font-weight: 900;
+            flex-shrink: 0;
+        }
+
+        .option-btn.selected {
+            background-color: var(--selected-color) !important;
+            border-color: var(--selected-color) !important;
+            border-bottom-color: var(--selected-shadow) !important;
+            color: #FFFFFF !important;
+        }
+
+        .option-btn.selected .option-prefix { background: rgba(255,255,255,0.3); color: #FFF; }
+
+        .option-btn.correct {
+            background-color: var(--correct-color) !important;
+            border-color: var(--correct-color) !important;
+            border-bottom-color: var(--correct-shadow) !important;
+            color: #FFFFFF !important;
+        }
+
+        .option-btn.correct .option-prefix { background: rgba(255,255,255,0.3); color: #FFF; }
+
+        .option-btn.wrong {
+            background-color: var(--wrong-color) !important;
+            border-color: var(--wrong-color) !important;
+            border-bottom-color: var(--wrong-shadow) !important;
+            color: #FFFFFF !important;
+        }
+
+        .option-btn.wrong .option-prefix { background: rgba(255,255,255,0.3); color: #FFF; }
+
+        .explanation-box {
+            display: none;
+            margin-top: 14px;
+            padding: 16px;
+            background: #F0FDF4;
+            border: 2px dashed #00C9A7;
+            border-radius: 16px;
+            animation: fadeIn 0.4s ease-out;
+        }
+
+        .explanation-box.active { display: block; }
+
+        .explanation-title {
+            font-size: 0.96rem;
+            font-weight: 900;
+            color: #059669;
+            margin-bottom: 8px;
+            border-bottom: 2px solid #A7F3D0;
+            padding-bottom: 4px;
+        }
+
+        .exp-section { margin-bottom: 6px; font-size: 0.9rem; line-height: 1.5; }
+        .exp-options-list { list-style: none; margin: 4px 0; padding-left: 6px; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .shake-card { animation: shake 0.4s ease-in-out; }
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        .submit-btn-container { text-align: center; margin: 10px 0 30px; }
+        .submit-btn {
+            background: linear-gradient(180deg, #FF7675 0%, #D63031 100%);
+            color: white;
+            font-size: 1.15rem;
+            font-weight: 900;
+            padding: 14px 34px;
+            border: none;
+            border-radius: 22px;
+            box-shadow: 0 7px 0 #B22222, 0 10px 18px rgba(0,0,0,0.2);
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.65);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-card {
+            background: #FFF;
+            border-radius: 26px;
+            padding: 28px 18px;
+            max-width: 440px;
+            width: 100%;
+            text-align: center;
+            border: 6px solid #FDCB6E;
+        }
+
+        .modal-icon { font-size: 3.2rem; }
+        .modal-title { font-size: 1.3rem; font-weight: 900; color: #6C5CE7; margin: 6px 0; }
+        .score-display { font-size: 2.5rem; font-weight: 900; color: #00C9A7; margin: 8px 0; }
+        .feedback-text { font-size: 0.96rem; font-weight: 700; color: #2D3436; margin-bottom: 18px; }
+        .modal-actions { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+        .modal-btn { border: none; padding: 10px 18px; font-size: 0.9rem; font-weight: 800; border-radius: 14px; cursor: pointer; }
+        .btn-view-all { background: #00C9A7; color: #FFF; }
+        .btn-view-wrong { background: #FF7675; color: #FFF; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>Adjectives, Adverbs &amp; Comparisons (30 Questions)</h1>
+            <div class="teacher-tag">Giáo viên tạo: Ms Ngoc Hai FTU</div>
+        </header>
+
+        <div class="stats-bar">
+            <span id="statsLabel">📝 Tiến độ làm bài</span>
+            <div class="progress-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <span id="progressText">0/30</span>
+        </div>
+
+        <div class="filter-bar" id="filterBar">
+            <button class="filter-btn active" id="btnFilterAll" onclick="filterQuestionsResult('all')">👁️ Xem tất cả (<span id="totalVisibleCount">30</span>)</button>
+            <button class="filter-btn" id="btnFilterWrong" onclick="filterQuestionsResult('wrong')">❌ Chỉ xem câu làm sai (<span id="wrongCount">0</span>)</button>
+        </div>
+
+        <div id="quizContainer"></div>
+
+        <div class="submit-btn-container" id="submitContainer">
+            <button class="submit-btn" id="submitBtn">🎉 Nộp Bài &amp; Chấm Điểm</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="scoreModal">
+        <div class="modal-card">
+            <div class="modal-icon" id="modalIcon">🏆</div>
+            <div class="modal-title">Hoàn thành bài kiểm tra!</div>
+            <div class="score-display" id="scoreDisplay">0/30</div>
+            <div class="feedback-text" id="feedbackText">Tuyệt vời!</div>
+            <div class="modal-actions">
+                <button class="modal-btn btn-view-wrong" onclick="reviewWrongAnswers()">🔍 Xem câu làm sai</button>
+                <button class="modal-btn btn-view-all" onclick="reviewAllAnswers()">📖 Xem toàn bộ lời giải</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx = null;
+
+        function playSound(type) {
+            try {
+                if (!audioCtx) audioCtx = new AudioCtx();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, audioCtx.currentTime);
+                    osc.frequency.exponentialRampToValueAtTime(1046.50, audioCtx.currentTime + 0.3);
+                    gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(); osc.stop(audioCtx.currentTime + 0.3);
+                } else {
+                    const now = audioCtx.currentTime;
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(300, now);
+                    osc.frequency.setValueAtTime(240, now + 0.12);
+                    osc.frequency.setValueAtTime(190, now + 0.24);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.connect(gain); gain.connect(audioCtx.destination);
+                    osc.start(); osc.stop(now + 0.4);
+                }
+            } catch (e) {}
+        }
+
+        const rawQuestions = [
+    {
+        "origNum": 1,
+        "type": "meaning",
+        "typeLabel": "Nghĩa / Quy tắc (Adjectives)",
+        "level": "Dễ",
+        "q": "Which adjective can ONLY appear after a verb (like <em>be</em>) and NOT before a noun?",
+        "options": [
+            "asleep",
+            "new",
+            "wooden",
+            "crowded"
+        ],
+        "answer": "asleep",
+        "exp": {
+            "translations": [
+                "A. asleep (adj): đang ngủ — nhóm tính từ bắt đầu bằng 'a-' (afraid, alike, alive, alone, asleep, awake)",
+                "B. new (adj): mới — đứng trước danh từ bình thường",
+                "C. wooden (adj): bằng gỗ — đứng trước danh từ bình thường",
+                "D. crowded (adj): đông đúc — đứng trước danh từ bình thường"
+            ],
+            "sentenceTrans": "Tính từ nào CHỈ có thể đứng sau động từ (như be) và KHÔNG đứng trước danh từ?",
+            "whyCorrect": "Trong mục Watch out!, các tính từ bắt đầu bằng 'a-' như 'afraid, aghast, alike, alive, alone, asleep, awake' chỉ đứng sau động từ (A boy was asleep), không nói 'an asleep boy'.",
+            "whyWrong": "B, C và D đều đứng trước danh từ được bình thường."
+        }
+    },
+    {
+        "origNum": 2,
+        "type": "meaning",
+        "typeLabel": "Nghĩa của từ (Confusing cases)",
+        "level": "Dễ",
+        "q": "What is the meaning of the adverb <strong>hardly</strong>?",
+        "options": [
+            "hầu như không (almost not)",
+            "một cách chăm chỉ / mạnh mẽ",
+            "một cách khó khăn",
+            "gần đây"
+        ],
+        "answer": "hầu như không (almost not)",
+        "exp": {
+            "translations": [
+                "A. hầu như không = hardly (adv)",
+                "B. chăm chỉ / mạnh mẽ = hard (adv)",
+                "C. một cách khó khăn = with difficulty",
+                "D. gần đây = lately (adv)"
+            ],
+            "sentenceTrans": "Trạng từ 'hardly' có nghĩa là gì?",
+            "whyCorrect": "'Hardly' mang nghĩa phủ định: hầu như không (ví dụ: I could hardly hear the music).",
+            "whyWrong": "B là nghĩa của trạng từ 'hard' (hit it too hard); D là nghĩa của 'lately'."
+        }
+    },
+    {
+        "origNum": 3,
+        "type": "meaning",
+        "typeLabel": "Nghĩa của từ (Confusing cases)",
+        "level": "Dễ",
+        "q": "What is the meaning of the adverb <strong>lately</strong>?",
+        "options": [
+            "gần đây (recently)",
+            "muộn, trễ",
+            "cuối cùng",
+            "suýt chút nữa"
+        ],
+        "answer": "gần đây (recently)",
+        "exp": {
+            "translations": [
+                "A. gần đây = lately (adv)",
+                "B. muộn, trễ = late (adj/adv)",
+                "C. cuối cùng = finally / at last",
+                "D. suýt chút nữa = nearly (adv)"
+            ],
+            "sentenceTrans": "Trạng từ 'lately' có nghĩa là gì?",
+            "whyCorrect": "'Lately' đồng nghĩa với 'recently' (gần đây), thường dùng với thì hiện tại hoàn thành.",
+            "whyWrong": "B là 'late'; D là 'nearly'."
+        }
+    },
+    {
+        "origNum": 4,
+        "type": "meaning",
+        "typeLabel": "Nghĩa của từ (Confusing cases)",
+        "level": "Dễ",
+        "q": "What is the meaning of the adverb <strong>nearly</strong>?",
+        "options": [
+            "gần như, suýt chút nữa (almost)",
+            "ở gần (về khoảng cách)",
+            "một cách hiếm hoi",
+            "một cách tự do"
+        ],
+        "answer": "gần như, suýt chút nữa (almost)",
+        "exp": {
+            "translations": [
+                "A. gần như, suýt = nearly (adv)",
+                "B. ở gần = near (adj/adv/prep)",
+                "C. hiếm hoi = rarely / hardly",
+                "D. tự do = freely (adv)"
+            ],
+            "sentenceTrans": "Trạng từ 'nearly' có nghĩa là gì?",
+            "whyCorrect": "'Nearly' nghĩa là hầu như, suýt chút nữa (như trong 'not nearly as hard as').",
+            "whyWrong": "B là 'near'; D là 'freely'."
+        }
+    },
+    {
+        "origNum": 5,
+        "type": "meaning",
+        "typeLabel": "Nghĩa / Quy tắc (Adjectives as nouns)",
+        "level": "Dễ",
+        "q": "In the sentence <em>'We need to provide better housing for <strong>the poor</strong>'</em>, what does <strong>the poor</strong> refer to?",
+        "options": [
+            "người nghèo nói chung (a general social group)",
+            "một người nghèo duy nhất",
+            "những ngôi nhà nghèo nàn",
+            "sự nghèo đói"
+        ],
+        "answer": "người nghèo nói chung (a general social group)",
+        "exp": {
+            "translations": [
+                "A. nhóm người nghèo nói chung trong xã hội (the + adj mang nghĩa số nhiều)",
+                "B. một người nghèo duy nhất (sai, phải dùng a poor person)",
+                "C. những ngôi nhà nghèo nàn (sai nghĩa)",
+                "D. sự nghèo đói (poverty)"
+            ],
+            "sentenceTrans": "Trong câu 'Chúng ta cần cung cấp nhà ở tốt hơn cho người nghèo', cụm 'the poor' chỉ điều gì?",
+            "whyCorrect": "Cấu trúc 'the + adjective' (the poor, the injured, the French) dùng để chỉ một nhóm người trong xã hội.",
+            "whyWrong": "B, C và D sai ngữ pháp và nghĩa."
+        }
+    },
+    {
+        "origNum": 6,
+        "type": "meaning",
+        "typeLabel": "Nghĩa / Quy tắc (Gradable vs Ungradable)",
+        "level": "Dễ",
+        "q": "Which of the following is an <strong>UNGRADABLE</strong> (extreme) adjective?",
+        "options": [
+            "exhausted",
+            "tired",
+            "nice",
+            "crowded"
+        ],
+        "answer": "exhausted",
+        "exp": {
+            "translations": [
+                "A. exhausted (adj): kiệt sức — tính từ cực độ (ungradable), đi với 'absolutely/completely'",
+                "B. tired (adj): mệt — tính từ phân cấp (gradable), đi với 'a bit/very'",
+                "C. nice (adj): đẹp, tốt — gradable",
+                "D. crowded (adj): đông đúc — gradable"
+            ],
+            "sentenceTrans": "Tính từ nào sau đây là tính từ cực độ (KHÔNG phân cấp)?",
+            "whyCorrect": "'Exhausted' nằm trong danh sách ungradable adjectives (amazing, dead, exhausted, fantastic, helpless, impossible, incredible, perfect...).",
+            "whyWrong": "B, C và D đều có thể dùng 'very' hoặc 'a bit'."
+        }
+    },
+    {
+        "origNum": 7,
+        "type": "meaning",
+        "typeLabel": "Nghĩa / Quy tắc (Adjectives ending in -ly)",
+        "level": "Dễ",
+        "q": "Which word below is an <strong>ADJECTIVE</strong> (NOT an adverb) even though it ends in <strong>-ly</strong>?",
+        "options": [
+            "friendly",
+            "quickly",
+            "angrily",
+            "rarely"
+        ],
+        "answer": "friendly",
+        "exp": {
+            "translations": [
+                "A. friendly (adj): thân thiện — tính từ có đuôi -ly",
+                "B. quickly (adv): một cách nhanh chóng",
+                "C. angrily (adv): một cách giận dữ",
+                "D. rarely (adv): hiếm khi"
+            ],
+            "sentenceTrans": "Từ nào dưới đây là TÍNH TỪ (không phải trạng từ) dù kết thúc bằng đuôi -ly?",
+            "whyCorrect": "Các tính từ tận cùng bằng -ly gồm: costly, deadly, friendly, likely, lively, lonely, lovely. Muốn diễn đạt trạng từ ta dùng 'in a friendly way'.",
+            "whyWrong": "B, C và D đều là trạng từ."
+        }
+    },
+    {
+        "origNum": 8,
+        "type": "meaning",
+        "typeLabel": "Nghĩa / Quy tắc (Adverb order)",
+        "level": "Dễ",
+        "q": "Where does an adverb of frequency (like <em>rarely, always, often</em>) normally go with the verb <strong>be</strong>?",
+        "options": [
+            "after the verb 'be' (I'm rarely in the city centre)",
+            "before the verb 'be' (I rarely am in the city centre)",
+            "at the very end of the sentence only",
+            "between a verb and its direct object"
+        ],
+        "answer": "after the verb 'be' (I'm rarely in the city centre)",
+        "exp": {
+            "translations": [
+                "A. đứng sau động từ 'be' — ĐÚNG theo quy tắc",
+                "B. đứng trước động từ 'be' — SAI",
+                "C. chỉ đứng cuối câu — SAI",
+                "D. đứng giữa động từ và tân ngữ trực tiếp — SAI"
+            ],
+            "sentenceTrans": "Trạng từ tần suất thường đứng ở vị trí nào đối với động từ 'be'?",
+            "whyCorrect": "Theo bảng Position of adverbs: 'Adverbs of frequency (always, often, etc) follow auxiliary verbs and be and come before other verbs.'",
+            "whyWrong": "B, C và D trái với quy tắc vị trí trạng từ."
+        }
+    },
+    {
+        "origNum": 9,
+        "type": "mcq",
+        "typeLabel": "Multiple Choice (Linking verbs)",
+        "level": "Trung bình",
+        "q": "The material this dress is made out of feels very ______.",
+        "options": [
+            "rough",
+            "roughly",
+            "roughness",
+            "more roughly"
+        ],
+        "answer": "rough",
+        "exp": {
+            "translations": [
+                "A. rough (adj): thô ráp — đúng sau linking verb 'feel'",
+                "B. roughly (adv): một cách thô bạo / xấp xỉ",
+                "C. roughness (n): sự thô ráp",
+                "D. more roughly (adv): trạng từ so sánh hơn"
+            ],
+            "sentenceTrans": "Chất liệu làm nên chiếc váy này sờ vào thấy rất thô ráp.",
+            "whyCorrect": "Sau các linking verb như 'appear, be, become, feel, get, grow, look, seem, smell, sound, taste, turn' phải dùng TÍNH TỪ.",
+            "whyWrong": "B, C và D là trạng từ và danh từ."
+        }
+    },
+    {
+        "origNum": 10,
+        "type": "mcq",
+        "typeLabel": "Multiple Choice (Action verb vs Linking verb)",
+        "level": "Trung bình",
+        "q": "She looked ______ at the man behind the counter when he gave her the wrong change.",
+        "options": [
+            "angrily",
+            "angry",
+            "anger",
+            "in angry"
+        ],
+        "answer": "angrily",
+        "exp": {
+            "translations": [
+                "A. angrily (adv): một cách giận dữ",
+                "B. angry (adj): giận dữ",
+                "C. anger (n): sự tức giận",
+                "D. in angry: sai ngữ pháp"
+            ],
+            "sentenceTrans": "Cô ấy nhìn một cách giận dữ vào người đàn ông đứng sau quầy khi anh ta trả nhầm tiền thừa.",
+            "whyCorrect": "Ở đây 'looked at' là động từ chỉ HÀNH ĐỘNG (nhìn vào ai đó) chứ không phải động từ nối chỉ cảm giác, nên phải đi với trạng từ 'angrily'.",
+            "whyWrong": "'Angry' chỉ dùng khi 'look' mang nghĩa 'trông có vẻ' (She looked angry)."
+        }
+    },
+    {
+        "origNum": 11,
+        "type": "mcq",
+        "typeLabel": "Multiple Choice (Order of adjectives)",
+        "level": "Trung bình",
+        "q": "We've got a ______ cabin in the mountains.",
+        "options": [
+            "lovely little wooden",
+            "wooden little lovely",
+            "little lovely wooden",
+            "wooden lovely little"
+        ],
+        "answer": "lovely little wooden",
+        "exp": {
+            "translations": [
+                "A. lovely (judgement) + little (size) + wooden (material) — ĐÚNG",
+                "B, C, D: sai trật tự tính từ"
+            ],
+            "sentenceTrans": "Chúng tôi có một căn nhà gỗ nhỏ xinh xắn trên núi.",
+            "whyCorrect": "Theo trật tự nhiều tính từ đứng trước danh từ: judgement (đánh giá: lovely) → size (kích cỡ: little) → shape → colour → origin → material (chất liệu: wooden) → purpose.",
+            "whyWrong": "B, C và D xếp sai thứ tự ưu tiên."
+        }
+    },
+    {
+        "origNum": 12,
+        "type": "mcq",
+        "typeLabel": "Multiple Choice (Order of adjectives)",
+        "level": "Trung bình",
+        "q": "What you need for your living room is a ______ table.",
+        "options": [
+            "large oak dining",
+            "dining oak large",
+            "oak large dining",
+            "large dining oak"
+        ],
+        "answer": "large oak dining",
+        "exp": {
+            "translations": [
+                "A. large (size) + oak (material) + dining (purpose) — ĐÚNG",
+                "B, C, D: sai trật tự tính từ"
+            ],
+            "sentenceTrans": "Thứ bạn cần cho phòng khách là một chiếc bàn ăn bằng gỗ sồi cỡ lớn.",
+            "whyCorrect": "Trật tự chuẩn: size (large) → material (oak) → purpose (dining).",
+            "whyWrong": "Các phương án còn lại xếp sai nhóm material và purpose."
+        }
+    },
+    {
+        "origNum": 13,
+        "type": "mcq",
+        "typeLabel": "Multiple Choice (Gradable vs Ungradable)",
+        "level": "Trung bình",
+        "q": "After working on the building site all day, Tim was ______ exhausted.",
+        "options": [
+            "absolutely",
+            "a bit",
+            "very",
+            "a little"
+        ],
+        "answer": "absolutely",
+        "exp": {
+            "translations": [
+                "A. absolutely (adv): hoàn toàn, cực kỳ — đi với tính từ cực độ (ungradable)",
+                "B. a bit: một chút — đi với gradable (tired)",
+                "C. very: rất — đi với gradable (tired)",
+                "D. a little: một chút — đi với gradable"
+            ],
+            "sentenceTrans": "Sau khi làm việc trên công trường cả ngày, Tim hoàn toàn kiệt sức.",
+            "whyCorrect": "'Exhausted' là tính từ ungradable nên đi với modifier mạnh như 'absolutely, completely, totally, utterly'.",
+            "whyWrong": "Không dùng 'very exhausted' hay 'a bit exhausted'."
+        }
+    },
+    {
+        "origNum": 14,
+        "type": "mcq",
+        "typeLabel": "Multiple Choice (Quite + Adj)",
+        "level": "Trung bình",
+        "q": "I love your flat! The balconies are <strong>quite splendid</strong>! Here, <strong>quite</strong> means:",
+        "options": [
+            "absolutely, completely",
+            "rather, fairly",
+            "a little bit",
+            "not nearly"
+        ],
+        "answer": "absolutely, completely",
+        "exp": {
+            "translations": [
+                "A. absolutely, completely: hoàn toàn (khi 'quite' đi với ungradable adj)",
+                "B. rather, fairly: khá là (khi 'quite' đi với gradable adj)",
+                "C. một chút",
+                "D. không hề gần bằng"
+            ],
+            "sentenceTrans": "Tôi yêu căn hộ của bạn! Những ban công trông thật tuyệt vời! Ở đây 'quite' mang nghĩa gì?",
+            "whyCorrect": "Trong mục Watch out!: 'When quite is used with ungradable adjectives (như splendid), it means absolutely, completely.'",
+            "whyWrong": "'Rather, fairly' chỉ áp dụng khi 'quite' đi với gradable adjectives (như 'quite nice')."
+        }
+    },
+    {
+        "origNum": 15,
+        "type": "mcq",
+        "typeLabel": "Multiple Choice (Adverb position)",
+        "level": "Trung bình",
+        "q": "Choose the grammatically CORRECT sentence:",
+        "options": [
+            "They built the house very quickly.",
+            "They built very quickly the house.",
+            "There was an asleep boy in the street.",
+            "Hit it too hardly and you'll break it."
+        ],
+        "answer": "They built the house very quickly.",
+        "exp": {
+            "translations": [
+                "A. Đúng: trạng từ đứng sau tân ngữ trực tiếp 'the house'",
+                "B. Sai: trạng từ không đứng giữa động từ và tân ngữ trực tiếp",
+                "C. Sai: 'asleep' không đứng trước danh từ 'boy'",
+                "D. Sai: phải dùng 'too hard', không dùng 'too hardly'"
+            ],
+            "sentenceTrans": "Chọn câu đúng ngữ pháp.",
+            "whyCorrect": "Quy tắc: 'Adverbs do not normally appear between a verb and its direct object.'",
+            "whyWrong": "B, C và D đều là lỗi điển hình được gạch chéo trong ảnh ngữ pháp."
+        }
+    },
+    {
+        "origNum": 16,
+        "type": "mcq",
+        "typeLabel": "Multiple Choice (Comparative modifiers)",
+        "level": "Trung bình",
+        "q": "This area has become ______ more crowded and far noisier in the last ten years.",
+        "options": [
+            "considerably",
+            "by far",
+            "easily",
+            "absolutely"
+        ],
+        "answer": "considerably",
+        "exp": {
+            "translations": [
+                "A. considerably (adv): đáng kể — bổ nghĩa cho SO SÁNH HƠN (more crowded)",
+                "B. by far: bỏ xa — bổ nghĩa cho so sánh nhất",
+                "C. easily: dễ dàng — bổ nghĩa cho so sánh nhất",
+                "D. absolutely: hoàn toàn — đi với tính từ cực độ"
+            ],
+            "sentenceTrans": "Khu vực này đã trở nên đông đúc hơn đáng kể và ồn ào hơn nhiều trong mười năm qua.",
+            "whyCorrect": "Trong bảng Comparative modifiers: 'considerably, far, much, a great deal, slightly, somewhat...' dùng trước so sánh hơn.",
+            "whyWrong": "'By far' và 'easily' dùng với so sánh nhất (superlatives)."
+        }
+    },
+    {
+        "origNum": 17,
+        "type": "gap",
+        "typeLabel": "Filling Gap (Từ gợi ý)",
+        "level": "Khá",
+        "q": "If you ask me, Ladybridge is ______ <strong>(EASILY / BY FAR)</strong> the nicest area of town to live in.<br><em>Gợi ý: Modifier đi với so sánh nhất</em>",
+        "options": [
+            "easily",
+            "considerably",
+            "slightly",
+            "a bit"
+        ],
+        "answer": "easily",
+        "exp": {
+            "translations": [
+                "A. easily: (dễ dàng) — modifier đi với so sánh nhất 'the nicest'",
+                "B. considerably: đi với so sánh hơn",
+                "C. slightly: đi với so sánh hơn",
+                "D. a bit: đi với so sánh hơn"
+            ],
+            "sentenceTrans": "Nếu bạn hỏi tôi, Ladybridge chắc chắn là khu vực đẹp nhất thị trấn để sống.",
+            "whyCorrect": "Trước so sánh nhất 'the nicest', ta dùng 'easily, by far, far and away'.",
+            "whyWrong": "B, C và D chỉ dùng cho so sánh hơn."
+        }
+    },
+    {
+        "origNum": 18,
+        "type": "gap",
+        "typeLabel": "Filling Gap (Từ gợi ý)",
+        "level": "Khá",
+        "q": "Platinum is about ______ <strong>(2x / T_ _ _ _)</strong> as expensive as gold.<br><em>Gợi ý: Từ chỉ số lần bắt đầu bằng <strong>t</strong></em>",
+        "options": [
+            "twice",
+            "two",
+            "double",
+            "second"
+        ],
+        "answer": "twice",
+        "exp": {
+            "translations": [
+                "A. twice: gấp đôi (cấu trúc: twice as + adj + as)",
+                "B. two: số đếm (không đi trực tiếp với as ... as)",
+                "C. double: không dùng cấu trúc 'double as ... as'",
+                "D. second: thứ hai"
+            ],
+            "sentenceTrans": "Bạch kim đắt gấp khoảng hai lần vàng.",
+            "whyCorrect": "Trong bảng Structures used to make comparisons: '(nearly/almost/just/half/twice/easily/etc) as ... as'.",
+            "whyWrong": "B, C và D sai cấu trúc."
+        }
+    },
+    {
+        "origNum": 19,
+        "type": "gap",
+        "typeLabel": "Filling Gap (Từ gợi ý)",
+        "level": "Khá",
+        "q": "Iron is ______ <strong>(LARGE DIFFERENCE / N_ _ _ _ _ _ like)</strong> as hard as diamond.<br><em>Gợi ý: Cụm nhấn mạnh khác biệt rất lớn</em>",
+        "options": [
+            "nothing like",
+            "quite",
+            "just",
+            "a little"
+        ],
+        "answer": "nothing like",
+        "exp": {
+            "translations": [
+                "A. nothing like as ... as: không hề giống / kém xa (chênh lệch lớn)",
+                "B. not quite as ... as: không hẳn bằng (chênh lệch nhỏ)",
+                "C. just as ... as: y hệt như",
+                "D. a little: không dùng với as ... as"
+            ],
+            "sentenceTrans": "Sắt cứng kém xa kim cương.",
+            "whyCorrect": "Cấu trúc 'nothing like as ... as / nowhere near as ... as' dùng nhấn mạnh sự khác biệt lớn.",
+            "whyWrong": "B, C và D không diễn tả chênh lệch lớn."
+        }
+    },
+    {
+        "origNum": 20,
+        "type": "gap",
+        "typeLabel": "Filling Gap (Từ gợi ý)",
+        "level": "Khá",
+        "q": "Gold is not ______ <strong>(SMALL DIFFERENCE / Q_ _ _ _)</strong> as valuable as it was last month.<br><em>Gợi ý: Chênh lệch nhỏ</em>",
+        "options": [
+            "quite",
+            "nearly",
+            "nothing like",
+            "nowhere near"
+        ],
+        "answer": "quite",
+        "exp": {
+            "translations": [
+                "A. not quite as ... as: không hẳn bằng (chênh lệch nhỏ)",
+                "B. not nearly as ... as: kém xa (chênh lệch lớn)",
+                "C. nothing like as ... as: kém xa (chênh lệch lớn)",
+                "D. nowhere near as ... as: kém xa (chênh lệch lớn)"
+            ],
+            "sentenceTrans": "Vàng không còn giá trị bằng một chút so với tháng trước.",
+            "whyCorrect": "Mục Watch out!: 'Gold is not quite as valuable as it was last month. (small difference)'.",
+            "whyWrong": "B, C và D đều chỉ chênh lệch lớn."
+        }
+    },
+    {
+        "origNum": 21,
+        "type": "gap",
+        "typeLabel": "Filling Gap (Từ gợi ý)",
+        "level": "Khá",
+        "q": "I could never live in ______ <strong>(AS / crowded / city)</strong> as Tokyo.<br><em>Gợi ý: Vị trí tính từ sau as/how/so/too</em>",
+        "options": [
+            "as crowded a city",
+            "as a crowded city",
+            "a as crowded city",
+            "crowded as a city"
+        ],
+        "answer": "as crowded a city",
+        "exp": {
+            "translations": [
+                "A. as crowded a city: đúng cấu trúc 'as + adj + a/an + noun'",
+                "B, C, D: sai vị trí mạo từ 'a'"
+            ],
+            "sentenceTrans": "Tôi không bao giờ có thể sống ở một thành phố đông đúc như Tokyo.",
+            "whyCorrect": "Quy tắc: 'After as, how, so, this (= so), that (= so) and too, adjectives come before the article.'",
+            "whyWrong": "B, C và D đặt mạo từ 'a' sai vị trí."
+        }
+    },
+    {
+        "origNum": 22,
+        "type": "gap",
+        "typeLabel": "Filling Gap (Từ gợi ý)",
+        "level": "Khá",
+        "q": "I could never live in Tokyo – it's ______ <strong>(TOO / crowded / city)</strong>.<br><em>Gợi ý: Tính từ đứng trước mạo từ 'a'</em>",
+        "options": [
+            "too crowded a city",
+            "a too crowded city",
+            "too a crowded city",
+            "crowded too a city"
+        ],
+        "answer": "too crowded a city",
+        "exp": {
+            "translations": [
+                "A. too crowded a city: đúng cấu trúc 'too + adj + a/an + noun'",
+                "B, C, D: sai vị trí mạo từ"
+            ],
+            "sentenceTrans": "Tôi không bao giờ sống ở Tokyo được – nó là một thành phố quá đông đúc.",
+            "whyCorrect": "Sau 'too', tính từ 'crowded' phải đứng TRƯỚC mạo từ 'a'.",
+            "whyWrong": "B, C và D sai trật tự."
+        }
+    },
+    {
+        "origNum": 23,
+        "type": "gap",
+        "typeLabel": "Filling Gap (Từ gợi ý)",
+        "level": "Khá",
+        "q": "She looked at me ______ <strong>(FRIENDLY)</strong>.<br><em>Gợi ý: Cách diễn đạt trạng từ cho tính từ đuôi -ly</em>",
+        "options": [
+            "in a very friendly way",
+            "very friendlyly",
+            "very friendlily",
+            "friendly"
+        ],
+        "answer": "in a very friendly way",
+        "exp": {
+            "translations": [
+                "A. in a very friendly way: một cách rất thân thiện — ĐÚNG",
+                "B, C: không tồn tại dạng 'friendlyly'",
+                "D. friendly: là tính từ, không bổ nghĩa cho hành động 'looked at me'"
+            ],
+            "sentenceTrans": "Cô ấy nhìn tôi một cách rất thân thiện.",
+            "whyCorrect": "Các tính từ tận cùng bằng -ly (friendly, lovely, lonely...) không tạo trạng từ bằng cách thêm -ly mà dùng 'in a ... way'.",
+            "whyWrong": "B, C và D đều sai ngữ pháp."
+        }
+    },
+    {
+        "origNum": 24,
+        "type": "gap",
+        "typeLabel": "Filling Gap (Từ gợi ý)",
+        "level": "Khá",
+        "q": "Our house will ______ <strong>(PROBABLY)</strong> have been decorated by the time you get there.<br><em>Gợi ý: Vị trí trạng từ với nhiều trợ động từ</em>",
+        "options": [
+            "probably (sau trợ động từ đầu tiên 'will')",
+            "sau 'have'",
+            "sau 'been'",
+            "sau 'decorated'"
+        ],
+        "answer": "probably (sau trợ động từ đầu tiên 'will')",
+        "exp": {
+            "translations": [
+                "A. Đúng: đứng sau trợ động từ ĐẦU TIÊN (will probably have been decorated)",
+                "B, C, D: sai vị trí chuẩn"
+            ],
+            "sentenceTrans": "Ngôi nhà của chúng tôi có lẽ sẽ được trang trí xong trước khi bạn đến nơi.",
+            "whyCorrect": "Quy tắc: 'With verbs formed using auxiliary verbs, the adverb normally follows the (first) auxiliary.'",
+            "whyWrong": "B, C và D không đặt trạng từ sau trợ động từ đầu tiên."
+        }
+    },
+    {
+        "origNum": 25,
+        "type": "rewrite",
+        "typeLabel": "Viết lại câu (Key Word)",
+        "level": "Khó (C1/C2)",
+        "q": "As the building gets taller, the fire risk becomes greater. <strong>(THE)</strong><br>→ ______________________________, the greater the fire risk.",
+        "options": [
+            "The taller the building",
+            "The tall the building",
+            "Taller the building",
+            "The tallest the building"
+        ],
+        "answer": "The taller the building",
+        "exp": {
+            "translations": [
+                "A. The taller the building, the greater the fire risk. — so sánh kép",
+                "B, C, D: sai cấu trúc 'the + comparative ..., the + comparative ...'"
+            ],
+            "sentenceTrans": "Tòa nhà càng cao, nguy cơ hỏa hoạn càng lớn.",
+            "whyCorrect": "Cấu trúc so sánh càng... càng...: 'The + tính từ so sánh hơn ..., the + tính từ so sánh hơn ...'.",
+            "whyWrong": "B dùng tính từ gốc; C thiếu 'the'; D dùng so sánh nhất."
+        }
+    },
+    {
+        "origNum": 26,
+        "type": "rewrite",
+        "typeLabel": "Viết lại câu (Key Word)",
+        "level": "Khó (C1/C2)",
+        "q": "Tokyo is such a crowded city that I'd hate to live there. <strong>(SO)</strong><br>→ Tokyo's ______________________________ that I'd hate to live there.",
+        "options": [
+            "so crowded a city",
+            "so a crowded city",
+            "such crowded a city",
+            "a so crowded city"
+        ],
+        "answer": "so crowded a city",
+        "exp": {
+            "translations": [
+                "A. so crowded a city — đúng cấu trúc 'so + adj + a/an + N'",
+                "B, C, D: sai vị trí mạo từ hoặc từ khóa"
+            ],
+            "sentenceTrans": "Tokyo là một thành phố đông đúc đến nỗi tôi ghét phải sống ở đó.",
+            "whyCorrect": "Trong mục Watch out!: 'Tokyo's so/that crowded a city that I'd hate to live there.'",
+            "whyWrong": "B, C và D sai cấu trúc."
+        }
+    },
+    {
+        "origNum": 27,
+        "type": "rewrite",
+        "typeLabel": "Viết lại câu (Key Word)",
+        "level": "Khó (C1/C2)",
+        "q": "Paper is much weaker than plastic. <strong>(NEARLY)</strong><br>→ Paper is ______________________________ plastic.",
+        "options": [
+            "not nearly as strong as",
+            "not quite as strong as",
+            "nearly as strong as",
+            "not nearly strong as"
+        ],
+        "answer": "not nearly as strong as",
+        "exp": {
+            "translations": [
+                "A. not nearly as strong as: không hề bền/khỏe gần bằng (chênh lệch lớn)",
+                "B. not quite as strong as: không hẳn bằng (chênh lệch nhỏ)",
+                "C. nearly as strong as: gần bằng (ngược nghĩa)",
+                "D. thiếu 'as' trước 'strong'"
+            ],
+            "sentenceTrans": "Giấy yếu hơn nhựa rất nhiều.",
+            "whyCorrect": "Dùng 'not nearly as + adj + as' để diễn tả chênh lệch lớn giữa giấy và nhựa.",
+            "whyWrong": "B chỉ chênh lệch nhỏ; C sai nghĩa; D thiếu 'as'."
+        }
+    },
+    {
+        "origNum": 28,
+        "type": "rewrite",
+        "typeLabel": "Viết lại câu (Key Word)",
+        "level": "Khó (C1/C2)",
+        "q": "When the building collapsed, the people who were hurt were rushed to hospital. <strong>(THE)</strong><br>→ When the building collapsed, ______________________________ were rushed to hospital.",
+        "options": [
+            "the injured",
+            "injured people",
+            "the injuring",
+            "an injured"
+        ],
+        "answer": "the injured",
+        "exp": {
+            "translations": [
+                "A. the injured: những người bị thương (cấu trúc 'the + adj' dùng như danh từ số nhiều)",
+                "B. injured people: đúng nghĩa nhưng không dùng từ khóa 'the'",
+                "C. the injuring: sai phân từ",
+                "D. an injured: sai ngữ pháp"
+            ],
+            "sentenceTrans": "Khi tòa nhà sập, những người bị thương đã được đưa khẩn cấp đến bệnh viện.",
+            "whyCorrect": "Trong bảng Adjectives used as nouns: 'the injured' chỉ một nhóm người cụ thể (những người bị thương) và đi với động từ số nhiều 'were'.",
+            "whyWrong": "B thiếu 'the'; C và D sai ngữ pháp."
+        }
+    },
+    {
+        "origNum": 29,
+        "type": "rewrite",
+        "typeLabel": "Viết lại câu (Key Word)",
+        "level": "Khó (C1/C2)",
+        "q": "I could almost not hear the music because of the noise. <strong>(HARDLY)</strong><br>→ I could ______________________________ because of the noise.",
+        "options": [
+            "hardly hear the music",
+            "hard hear the music",
+            "not hardly hear the music",
+            "hear hardly the music"
+        ],
+        "answer": "hardly hear the music",
+        "exp": {
+            "translations": [
+                "A. hardly hear the music: hầu như không thể nghe thấy nhạc",
+                "B. hard hear: sai nghĩa",
+                "C. not hardly: phủ định kép (sai)",
+                "D. hear hardly: sai vị trí trạng từ"
+            ],
+            "sentenceTrans": "Tôi hầu như không thể nghe thấy tiếng nhạc vì quá ồn.",
+            "whyCorrect": "'Hardly' bản thân đã mang nghĩa phủ định (almost not), nên không dùng thêm 'not'.",
+            "whyWrong": "B, C và D sai ngữ pháp/ngữ nghĩa."
+        }
+    },
+    {
+        "origNum": 30,
+        "type": "rewrite",
+        "typeLabel": "Viết lại câu (Key Word)",
+        "level": "Khó (C1/C2)",
+        "q": "After the heavy work, Pete was a little tired, though not too bad. <strong>(BIT)</strong><br>→ After the heavy work, Pete was ______________________________, but it wasn't too bad.",
+        "options": [
+            "a bit tired",
+            "a bit exhausted",
+            "absolutely tired",
+            "utterly tired"
+        ],
+        "answer": "a bit tired",
+        "exp": {
+            "translations": [
+                "A. a bit tired: hơi mệt (gradable modifier + gradable adj)",
+                "B. a bit exhausted: sai vì 'exhausted' là ungradable",
+                "C. absolutely tired: sai vì 'tired' là gradable",
+                "D. utterly tired: sai vì 'tired' là gradable"
+            ],
+            "sentenceTrans": "Sau công việc nặng nhọc, Pete hơi mệt, nhưng không quá tệ.",
+            "whyCorrect": "'Tired' là tính từ gradable nên kết hợp chuẩn với 'a bit' ('Pete was a bit tired').",
+            "whyWrong": "B, C và D kết hợp sai giữa gradable và ungradable."
+        }
+    }
+];
+
+        function shuffleArray(array) {
+            let arr = [...array];
+            for (let i = arr.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [arr[i], arr[j]] = [arr[j], arr[i]];
+            }
+            return arr;
+        }
+
+        let quizData = [];
+        let userAnswers = {};
+        let isSubmitted = false;
+
+        function initQuiz() {
+            quizData = shuffleArray(rawQuestions).map(item => ({
+                ...item,
+                shuffledOpts: shuffleArray(item.options)
+            }));
+
+            const container = document.getElementById('quizContainer');
+            container.innerHTML = '';
+
+            quizData.forEach((qData, qIndex) => {
+                const card = document.createElement('div');
+                card.className = 'question-card';
+                card.id = `question-${qIndex}`;
+
+                const header = document.createElement('div');
+                header.className = 'card-header-badge';
+                header.innerHTML = `
+                    <div class="badge-group">
+                        <div class="question-number">Câu ${qIndex + 1} / ${quizData.length}</div>
+                        <div class="type-tag">${qData.typeLabel}</div>
+                        <div class="level-tag">${qData.level}</div>
+                    </div>
+                    <div class="status-badge" id="badge-${qIndex}"></div>
+                `;
+                card.appendChild(header);
+
+                const qText = document.createElement('div');
+                qText.className = 'question-text';
+                qText.innerHTML = qData.q;
+                card.appendChild(qText);
+
+                const optsGrid = document.createElement('div');
+                optsGrid.className = 'options-grid';
+                const prefixes = ['A', 'B', 'C', 'D'];
+
+                qData.shuffledOpts.forEach((opt, optIdx) => {
+                    const btn = document.createElement('button');
+                    btn.className = 'option-btn';
+                    btn.onclick = () => handleSelectAnswer(qIndex, opt, btn);
+                    btn.innerHTML = `<span class="option-prefix">${prefixes[optIdx]}</span><span>${opt}</span>`;
+                    optsGrid.appendChild(btn);
+                });
+                card.appendChild(optsGrid);
+
+                const expBox = document.createElement('div');
+                expBox.className = 'explanation-box';
+                expBox.id = `explanation-${qIndex}`;
+                expBox.innerHTML = `
+                    <div class="explanation-title">💡 PHẦN GIẢI THÍCH CHI TIẾT (Ms Ngoc Hai FTU)</div>
+                    <div class="exp-section">
+                        <strong>1. Phân tích từ vựng &amp; ngữ pháp 4 phương án:</strong>
+                        <ul class="exp-options-list">${qData.exp.translations.map(t => `<li>${t}</li>`).join('')}</ul>
+                    </div>
+                    <div class="exp-section"><strong>2. Dịch nghĩa toàn câu:</strong><br><em>"${qData.exp.sentenceTrans}"</em></div>
+                    <div class="exp-section"><strong>3. Tại sao chọn đáp án đúng?</strong><br>${qData.exp.whyCorrect}</div>
+                    <div class="exp-section"><strong>4. Giải thích tại sao 3 đáp án còn lại sai:</strong><br>${qData.exp.whyWrong}</div>
+                `;
+                card.appendChild(expBox);
+                container.appendChild(card);
+            });
+            updateProgress();
+        }
+
+        function handleSelectAnswer(qIndex, selectedOpt, btn) {
+            if (isSubmitted) return;
+            const card = document.getElementById(`question-${qIndex}`);
+            card.querySelectorAll('.option-btn').forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            userAnswers[qIndex] = selectedOpt;
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const count = Object.keys(userAnswers).length;
+            const total = quizData.length;
+            document.getElementById('progressBar').style.width = `${(count / total) * 100}%`;
+            document.getElementById('progressText').innerText = `${count}/${total}`;
+        }
+
+        document.getElementById('submitBtn').addEventListener('click', () => {
+            const total = quizData.length;
+            const answered = Object.keys(userAnswers).length;
+            if (answered < total) {
+                if (!confirm(`Em mới làm ${answered}/${total} câu. Em có chắc muốn nộp bài không?`)) return;
+            }
+            isSubmitted = true;
+            let score = 0, wrongCount = 0;
+
+            quizData.forEach((qData, qIndex) => {
+                const card = document.getElementById(`question-${qIndex}`);
+                const expBox = document.getElementById(`explanation-${qIndex}`);
+                const badge = document.getElementById(`badge-${qIndex}`);
+                const userChoice = userAnswers[qIndex] || "";
+                const isCorrect = (userChoice === qData.answer);
+
+                card.querySelectorAll('.option-btn').forEach(b => {
+                    b.classList.add('locked');
+                    b.classList.remove('selected');
+                    const htmlVal = b.querySelector('span:last-child').innerHTML.trim();
+                    if (htmlVal === qData.answer) b.classList.add('correct');
+                    else if (htmlVal === userChoice && !isCorrect) b.classList.add('wrong');
+                });
+
+                if (isCorrect) {
+                    score++;
+                    badge.className = 'status-badge correct';
+                    badge.innerText = '✓ ĐÚNG';
+                    card.dataset.result = 'correct';
+                } else {
+                    wrongCount++;
+                    badge.className = 'status-badge wrong';
+                    badge.innerText = '✗ SAI';
+                    card.dataset.result = 'wrong';
+                    card.classList.add('shake-card');
+                }
+                expBox.classList.add('active');
+            });
+
+            if (score >= total * 0.7) {
+                playSound('correct');
+                confetti({ particleCount: 200, spread: 100, origin: { y: 0.6 } });
+            } else {
+                playSound('wrong');
+            }
+
+            document.getElementById('wrongCount').innerText = wrongCount;
+            document.getElementById('filterBar').classList.add('active');
+            document.getElementById('submitContainer').style.display = 'none';
+            document.getElementById('scoreDisplay').innerText = `${score}/${total}`;
+            document.getElementById('feedbackText').innerText =
+                score >= total * 0.8 ? "Xuất sắc! Em nắm rất chắc bộ ngữ pháp này!" :
+                score >= total * 0.5 ? "Khá tốt! Hãy xem lại những câu sai để nhớ sâu hơn nhé!" :
+                "Cố gắng thêm nhé! Đọc kỹ phần giải thích chi tiết bên dưới để nắm chắc bài!";
+            document.getElementById('scoreModal').classList.add('active');
+        });
+
+        function reviewWrongAnswers() {
+            document.getElementById('scoreModal').classList.remove('active');
+            filterQuestionsResult('wrong');
+        }
+        function reviewAllAnswers() {
+            document.getElementById('scoreModal').classList.remove('active');
+            filterQuestionsResult('all');
+        }
+        function filterQuestionsResult(type) {
+            const cards = document.querySelectorAll('.question-card');
+            document.getElementById('btnFilterWrong').classList.toggle('active', type === 'wrong');
+            document.getElementById('btnFilterAll').classList.toggle('active', type === 'all');
+            let visible = 0;
+            cards.forEach(c => {
+                const show = (type === 'all') || (c.dataset.result === 'wrong');
+                c.classList.toggle('hidden', !show);
+                if (show) visible++;
+            });
+            document.getElementById('totalVisibleCount').innerText = visible;
+        }
+
+        window.onload = initQuiz;
+    </script>
+</body>
+</html>
